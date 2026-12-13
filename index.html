@@ -183,7 +183,7 @@
   .chip.c-teal { --chip-c: var(--c-teal); }
   .chip.c-sky { --chip-c: var(--c-sky); }
   /* ヒーロー装飾: 走る子どものシルエット代わりの図形 */
-  .hero-art { position: relative; aspect-ratio: 1; max-width: 380px; margin: 0 auto; }
+  .hero-art { position: relative; aspect-ratio: 1; width: 100%; max-width: 380px; margin: 0 auto; }
   .hero-art .ring {
     position: absolute; inset: 0; border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, var(--accent-soft), var(--accent-faint) 70%);
@@ -290,7 +290,7 @@
   }
   .course-photo.zoom-top { object-position: 50% 0; transform: scale(1.28); transform-origin: 50% 0; }
   .course .mono {
-    position: absolute; left: 18px; bottom: -20px;
+    position: absolute; left: 16px; bottom: 14px;
     width: 48px; height: 48px; border-radius: 14px;
     background: var(--bg-card); border: 2px solid var(--mono-c, var(--accent));
     color: var(--mono-c, var(--accent));
@@ -298,7 +298,7 @@
     font-size: 22px; font-weight: 700;
     box-shadow: var(--shadow);
   }
-  .course-body { padding: 30px 22px 24px; display: flex; flex-direction: column; gap: 8px; }
+  .course-body { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 8px; }
   .course h3 { margin: 0; font-size: 17px; }
   .course p { margin: 0; color: var(--muted); font-size: 13.5px; }
 
