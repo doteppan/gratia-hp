@@ -202,6 +202,34 @@
   .hero-art .confetti.f3 { width: 13px; height: 13px; bottom: 12%; left: -2%; background: var(--c-sky); }
   .hero-art .confetti.f4 { width: 9px; height: 9px; top: 16%; left: 12%; background: var(--c-leaf); }
 
+  /* ヒーロー写真 */
+  .hero-art.has-photo { aspect-ratio: 4 / 5; max-width: 360px; }
+  .hero-art .hero-photo {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: 50% 40%;
+    border-radius: 28px; box-shadow: var(--shadow);
+    border: 6px solid var(--bg-card);
+  }
+  .hero-art.has-photo .tag.t1 { top: 6%; left: -12%; }
+  .hero-art.has-photo .tag.t2 { bottom: 24%; right: -12%; }
+  .hero-art.has-photo .tag.t3 { bottom: 5%; left: -8%; }
+  @media (max-width: 820px) {
+    .hero-art.has-photo .tag.t1 { left: -3%; }
+    .hero-art.has-photo .tag.t2 { right: -3%; }
+    .hero-art.has-photo .tag.t3 { left: -2%; }
+  }
+
+  /* ===== レッスン風景 ===== */
+  .scenes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  @media (max-width: 720px) { .scenes { grid-template-columns: 1fr; } }
+  .scene {
+    margin: 0; background: var(--bg-card); border: 1px solid var(--line);
+    border-radius: 20px; overflow: hidden;
+  }
+  .scene img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .scene figcaption { padding: 14px 20px 16px; font-size: 14.5px; color: var(--muted); }
+  .scene figcaption b { display: block; color: var(--ink); font-size: 16px; margin-bottom: 2px; }
+
   /* ===== セクション共通 ===== */
   section { padding: 72px 0; }
   section.alt { background: var(--bg-soft); }
@@ -448,13 +476,12 @@
           <span class="chip c-sky"><b>年中〜中学生</b> 対応</span>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="ring"></div>
-        <div class="confetti f1"></div>
-        <div class="confetti f2"></div>
-        <div class="confetti f3"></div>
-        <div class="confetti f4"></div>
-        <div class="kanji maru">走</div>
+      <div class="hero-art has-photo">
+        <img class="hero-photo" src="img/photo_walk.jpg" alt="レッスン帰りに並んで歩くコーチとお子さま" width="900" height="1200">
+        <div class="confetti f1" aria-hidden="true"></div>
+        <div class="confetti f2" aria-hidden="true"></div>
+        <div class="confetti f3" aria-hidden="true"></div>
+        <div class="confetti f4" aria-hidden="true"></div>
         <div class="tag t1 maru">かけっこが速くなった!</div>
         <div class="tag t2 maru">逆上がりができた!</div>
         <div class="tag t3 maru">体育が好きになった!</div>
@@ -499,6 +526,26 @@
           <h3 class="maru">送迎不要の<br>出張型レッスン</h3>
           <p>コーチがご自宅近くの公園や施設までお伺いします。送り迎えの負担がなく、お子さまも慣れた環境でのびのびレッスン。平日夕方や土日など、ご都合に合わせて日程を調整できます。</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenes" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label">Scenes</div>
+        <h2 class="maru">レッスン風景</h2>
+        <p>公園でも室内でも。遊びの要素を取り入れながら、楽しく体を動かします。</p>
+      </div>
+      <div class="scenes">
+        <figure class="scene">
+          <img src="img/photo_disc.jpg" alt="公園でディスクを投げる練習をするお子さま" loading="lazy" width="1200" height="799">
+          <figcaption><b class="maru">屋外レッスン</b>ミニハードルやボール、ディスクを使って、走る・投げるの基本を身につけます。</figcaption>
+        </figure>
+        <figure class="scene">
+          <img src="img/photo_balance.jpg" alt="室内でバランスディスクに乗って遊ぶコーチとお子さまたち" loading="lazy" width="1200" height="900">
+          <figcaption><b class="maru">室内レッスン</b>バランスディスクなどの道具で、体幹とバランス感覚を遊びながら育てます。</figcaption>
+        </figure>
       </div>
     </div>
   </section>
