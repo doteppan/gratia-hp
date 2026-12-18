@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GRATIA ホームページ デザイン案(確認用)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #F7F5F2; color: #2B2927;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; }
+  .bar { position: sticky; top: 0; z-index: 10; background: #2B2927; color: #fff;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+    padding: 10px 16px; font-size: 13px; }
+  .bar strong { font-size: 14px; }
+  .bar span { opacity: .8; }
+  .tabs { margin-left: auto; display: flex; gap: 6px; }
+  .tabs button { border: 1px solid #fff; background: transparent; color: #fff;
+    border-radius: 999px; padding: 6px 16px; font-size: 13px; cursor: pointer; }
+  .tabs button.on { background: #EE7B30; border-color: #EE7B30; font-weight: bold; }
+  .view { display: none; margin: 0 auto; }
+  .view.on { display: block; }
+  .view img { display: block; width: 100%; height: auto; }
+  #pc { max-width: 1440px; }
+  #sp { max-width: 390px; box-shadow: 0 0 24px rgba(0,0,0,.12); }
+</style>
+</head>
+<body>
+<div class="bar">
+  <strong>GRATIA ホームページ デザイン案</strong>
+  <span>確認用の画像です。ボタンやメニューはまだ押せません。</span>
+  <div class="tabs">
+    <button id="b-pc" type="button">パソコン版</button>
+    <button id="b-sp" type="button">スマホ版</button>
+  </div>
+</div>
+<div id="pc" class="view"><img src="pc.jpg" alt="パソコン版のデザイン案"></div>
+<div id="sp" class="view"><img src="sp.jpg" alt="スマホ版のデザイン案"></div>
+<script>
+  function show(k) {
+    ["pc", "sp"].forEach(function (id) {
+      document.getElementById(id).classList.toggle("on", id === k);
+      document.getElementById("b-" + id).classList.toggle("on", id === k);
+    });
+    window.scrollTo(0, 0);
+  }
+  document.getElementById("b-pc").onclick = function () { show("pc"); };
+  document.getElementById("b-sp").onclick = function () { show("sp"); };
+  show(window.innerWidth < 700 ? "sp" : "pc");
+</script>
+</body>
+</html>
