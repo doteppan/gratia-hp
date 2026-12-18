@@ -18,9 +18,11 @@
   .tabs button { border: 1px solid #fff; background: transparent; color: #fff;
     border-radius: 999px; padding: 6px 16px; font-size: 13px; cursor: pointer; }
   .tabs button.on { background: #EE7B30; border-color: #EE7B30; font-weight: bold; }
-  .view { display: none; margin: 0 auto; }
+  .view { display: none; margin: 0 auto; position: relative; }
   .view.on { display: block; }
   .view img { display: block; width: 100%; height: auto; }
+  .view a.spot { position: absolute; display: block; border-radius: 999px; }
+  .view a.spot:hover { background: rgba(255,255,255,.18); }
   #pc { max-width: 1440px; }
   #sp { max-width: 390px; box-shadow: 0 0 24px rgba(0,0,0,.12); }
 </style>
@@ -28,15 +30,42 @@
 <body>
 <div class="bar">
   <strong>GRATIA ホームページ デザイン案</strong>
-  <span>確認用の画像です。ボタンやメニューはまだ押せません。</span>
+  <span>確認用の画像です。「体験レッスンを申し込む」「LINEで問い合わせる」のボタンだけ押せます(LINEが開きます)。</span>
   <div class="tabs">
     <button id="b-pc" type="button">パソコン版</button>
     <button id="b-sp" type="button">スマホ版</button>
   </div>
 </div>
-<div id="pc" class="view"><img src="pc.jpg?v=1219a" alt="パソコン版のデザイン案"></div>
-<div id="sp" class="view"><img src="sp.jpg?v=1219a" alt="スマホ版のデザイン案"></div>
+<div id="pc" class="view"><img src="pc.jpg?v=1219b" alt="パソコン版のデザイン案"></div>
+<div id="sp" class="view"><img src="sp.jpg?v=1219b" alt="スマホ版のデザイン案"></div>
 <script>
+  var LINE = "https://lin.ee/Ya0QsA4";
+  // ボタンの位置(画像に対する割合: 左, 上, 幅, 高さ)
+  var SPOTS = {
+    pc: [
+      ["体験レッスンを申し込む", 80.278, 0.2149, 15.278, 0.4098],
+      ["体験レッスンを申し込む", 6.667, 6.087, 16.667, 0.5097],
+      ["体験レッスンを申し込む", 30.694, 90.8296, 19.653, 0.5997],
+      ["LINEで問い合わせる", 51.458, 90.8146, 17.847, 0.6297]
+    ],
+    sp: [
+      ["体験レッスンを申し込む", 50, 0.1075, 44.872, 0.2765],
+      ["体験レッスンを申し込む", 5.128, 3.1567, 89.744, 0.3917],
+      ["体験レッスンを申し込む", 22.308, 91.5207, 55.385, 0.4531],
+      ["LINEで問い合わせる", 25.385, 92.0968, 49.231, 0.4762]
+    ]
+  };
+  Object.keys(SPOTS).forEach(function (id) {
+    var box = document.getElementById(id);
+    SPOTS[id].forEach(function (s) {
+      var a = document.createElement("a");
+      a.className = "spot"; a.href = LINE; a.target = "_blank"; a.rel = "noopener";
+      a.setAttribute("aria-label", s[0]);
+      a.style.left = s[1] + "%"; a.style.top = s[2] + "%";
+      a.style.width = s[3] + "%"; a.style.height = s[4] + "%";
+      box.appendChild(a);
+    });
+  });
   function show(k) {
     ["pc", "sp"].forEach(function (id) {
       document.getElementById(id).classList.toggle("on", id === k);
