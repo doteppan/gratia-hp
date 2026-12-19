@@ -30,7 +30,7 @@
 <body>
 <div class="bar">
   <strong>GRATIA ホームページ デザイン案</strong>
-  <span>確認用の画像です。「体験レッスンを申し込む」「LINEで問い合わせる」のボタンだけ押せます(LINEが開きます)。</span>
+  <span>確認用の画像です。「体験レッスンを申し込む」「LINEで問い合わせる」のボタン(LINEが開きます)と、コースの「かけっこ・走り方」(種目のページ案が開きます)が押せます。</span>
   <div class="tabs">
     <button id="b-pc" type="button">パソコン版</button>
     <button id="b-sp" type="button">スマホ版</button>
@@ -46,20 +46,23 @@
       ["体験レッスンを申し込む", 80.278, 0.2149, 15.278, 0.4098],
       ["体験レッスンを申し込む", 6.667, 6.087, 16.667, 0.5097],
       ["体験レッスンを申し込む", 30.694, 90.8296, 19.653, 0.5997],
-      ["LINEで問い合わせる", 51.458, 90.8146, 17.847, 0.6297]
+      ["LINEで問い合わせる", 51.458, 90.8146, 17.847, 0.6297],
+      ["かけっこ・走り方のページを見る", 41.667, 35.2824, 22.222, 3.6582, "kakekko.html"]
     ],
     sp: [
       ["体験レッスンを申し込む", 50, 0.1075, 44.872, 0.2765],
       ["体験レッスンを申し込む", 5.128, 3.1567, 89.744, 0.3917],
       ["体験レッスンを申し込む", 22.308, 91.5207, 55.385, 0.4531],
-      ["LINEで問い合わせる", 25.385, 92.0968, 49.231, 0.4762]
+      ["LINEで問い合わせる", 25.385, 92.0968, 49.231, 0.4762],
+      ["かけっこ・走り方のページを見る", 6.154, 34.0246, 87.692, 2.8955, "kakekko.html"]
     ]
   };
   Object.keys(SPOTS).forEach(function (id) {
     var box = document.getElementById(id);
     SPOTS[id].forEach(function (s) {
       var a = document.createElement("a");
-      a.className = "spot"; a.href = LINE; a.target = "_blank"; a.rel = "noopener";
+      a.className = "spot"; a.href = s[5] || LINE;
+      if (s[5]) { a.style.borderRadius = "16px"; } else { a.target = "_blank"; a.rel = "noopener"; }
       a.setAttribute("aria-label", s[0]);
       a.style.left = s[1] + "%"; a.style.top = s[2] + "%";
       a.style.width = s[3] + "%"; a.style.height = s[4] + "%";
