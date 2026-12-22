@@ -454,12 +454,6 @@ main{overflow-x:clip}
 .parks li{font-size:14px;padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
 .parks li span{color:var(--sub);font-size:12px;white-space:nowrap}
 .pkn{font-size:13px;color:var(--sub);margin-top:8px;max-width:760px}
-.cur{position:fixed;left:0;top:0;z-index:90;pointer-events:none;opacity:0;transition:opacity .3s}
-.cur.live{opacity:1}
-.cur i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--main)}
-.cur b{position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border:1px solid var(--main);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;letter-spacing:.08em;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s,border-color .35s}
-.cur.on b{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(238,123,48,.14)}
-.cur.big b{width:92px;height:92px;margin:-46px 0 0 -46px;background:var(--btn);border-color:var(--btn)}
 @media (hover:hover) and (pointer:fine){
   .zoom:hover{transition:transform .16s linear}
   .zoom:hover::before{opacity:1}
@@ -480,5 +474,4 @@ main{overflow-x:clip}
   .hero .copy .rise{transform:none}
   .js .rv:not(.show) .h2{clip-path:none;transform:none}
   .band[data-deep]{clip-path:none}
-  .cur{display:none}
 }

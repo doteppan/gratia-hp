@@ -98,11 +98,4 @@
     el.addEventListener('mousemove', function(e){ var r = el.getBoundingClientRect(); el.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .16).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * .3).toFixed(1) + 'px)'; });
     el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
   });
-  // マウスポインタに付いてくる輪(リンクの上で大きくなる。コース写真の上では「見る」)
-  var cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<i></i><b></b>'; document.body.appendChild(cur);
-  var dot = cur.firstChild, ring = cur.lastChild, mx = 0, my = 0, rx = 0, ry = 0, on = false;
-  function cl(){ rx += (mx - rx) * .18; ry += (my - ry) * .18; ring.style.transform = 'translate3d(' + (rx / Z).toFixed(1) + 'px,' + (ry / Z).toFixed(1) + 'px,0)'; if (Math.abs(mx - rx) > .3 || Math.abs(my - ry) > .3) requestAnimationFrame(cl); else on = false; }
-  document.addEventListener('mousemove', function(e){ mx = e.clientX; my = e.clientY; dot.style.transform = 'translate3d(' + (mx / Z).toFixed(1) + 'px,' + (my / Z).toFixed(1) + 'px,0)'; cur.classList.add('live'); if (!on){ on = true; requestAnimationFrame(cl); } }, {passive:true});
-  document.addEventListener('mouseover', function(e){ var t = e.target.closest && e.target.closest('a,button,summary'); var big = t && t.matches('.item,.others a'); cur.classList.toggle('on', !!t && !big); cur.classList.toggle('big', !!big); ring.textContent = big ? '見る' : ''; });
-  document.documentElement.addEventListener('mouseleave', function(){ cur.classList.remove('live'); });
 })();
