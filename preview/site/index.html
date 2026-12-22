@@ -72,14 +72,17 @@ ul{padding:0;list-style:none}
 .hero .copy{display:flex;flex-direction:column;justify-content:center;gap:32px;padding:72px 48px 72px max(24px,calc((100vw - 1248px)/2))}
 .hero .kicker{font-size:14px;font-weight:500;color:var(--deep);letter-spacing:.06em}
 .hero h1{font-size:clamp(30px,3.3vw,48px);line-height:1.55}
-.hero h1 span{display:inline-block;white-space:nowrap}
+.hero h1 span{display:inline-block;white-space:nowrap;position:relative;animation:txtin 1.2s cubic-bezier(.25,0,.15,1) .15s both}
+.hero h1 span::after{content:"";position:absolute;inset:.08em -.12em;background:var(--main);transform:scaleX(0);animation:wipe 1.2s cubic-bezier(.25,0,.15,1) .15s both}
+.hero h1 br+span,.hero h1 br+span::after{animation-delay:.33s}
+@keyframes txtin{0%,45%{color:transparent}46%,100%{color:inherit}}
 .hero .lead{max-width:500px}
 .hero .acts{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
 .hero .photo{position:relative;overflow:hidden;min-height:420px}
 .hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:slowzoom 14s ease-out both}
 @keyframes slowzoom{from{transform:scale(1.08)}to{transform:scale(1)}}
 .rise{opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
-.rise.d1{animation-delay:.1s}.rise.d2{animation-delay:.25s}.rise.d3{animation-delay:.4s}.rise.d4{animation-delay:.55s}
+.rise.d1{animation-delay:.1s}.rise.d2{animation-delay:.75s}.rise.d3{animation-delay:.95s}.rise.d4{animation-delay:1.1s}
 @keyframes rise{to{opacity:1;transform:none}}
 
 /* 要点の帯 */
@@ -215,8 +218,28 @@ a.item:hover .go span{transform:translateX(5px)}
 .dock{display:none}
 
 /* スクロールで現れる動き */
-.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv{opacity:0;transform:translate(var(--tx,0),var(--ty,28px));transition:opacity 1s cubic-bezier(.25,0,.15,1),transform 1s cubic-bezier(.25,0,.15,1);transition-delay:var(--d,0s)}
 .js .rv.show{opacity:1;transform:none}
+main{overflow-x:clip}
+.split>.head.rv{--tx:-40px;--ty:0}
+.split>.rv:not(.head),.worry li.rv{--tx:40px;--ty:0}
+
+/* 写真: 色の幕が横切ってから現れる */
+.js .rv.wp{opacity:1;transform:none}
+.js .rv.wp>:not(.zoom){opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.25,0,.15,1),transform .8s cubic-bezier(.25,0,.15,1);transition-delay:calc(var(--d,0s) + .55s)}
+.js .rv.wp.show>:not(.zoom){opacity:1;transform:none}
+.zoom{position:relative}
+.js .rv.wp .zoom::after{content:"";position:absolute;inset:0;background:var(--main);transform:scaleX(0);z-index:2;pointer-events:none}
+.js .rv.wp .zoom>img{opacity:0}
+.js .rv.wp.show .zoom::after{animation:wipe 1.2s cubic-bezier(.25,0,.15,1) var(--d,0s) both}
+.js .rv.wp.show .zoom>img{opacity:1;animation:wipeimg 1.9s cubic-bezier(.25,0,.15,1) var(--d,0s) backwards}
+@keyframes wipe{0%{transform:scaleX(0);transform-origin:left}45%{transform:scaleX(1);transform-origin:left}55%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+@keyframes wipeimg{0%,30%{opacity:0;transform:scale(1.1)}31%{opacity:1;transform:scale(1.1)}100%{opacity:1;transform:scale(1)}}
+
+/* 見出しの一部に色の帯が広がる */
+.mk{position:relative;display:inline-block;padding:0 .3em;margin:0 .1em;z-index:0}
+.mk::after{content:"";position:absolute;inset:.14em 0;background:var(--main);z-index:-1;transition:transform .8s cubic-bezier(.25,0,.15,1) .6s}
+.js .rv:not(.show) .mk::after{transform:scaleX(0)}
 
 @media (max-width:1100px){
   .header .in{padding:0 24px}
@@ -281,7 +304,9 @@ a.item:hover .go span{transform:translateX(5px)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .rise,.js .rv{opacity:1;transform:none}
+  .rise,.js .rv,.js .rv.wp>:not(.zoom),.js .rv.wp .zoom>img{opacity:1;transform:none}
+  .js .rv.wp .zoom::after,.hero h1 span::after{display:none}
+  .js .rv:not(.show) .mk::after{transform:none}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -368,7 +393,7 @@ a.item:hover .go span{transform:translateX(5px)}
 <section class="hero" aria-label="スポーツ家庭教師 GRATIA のご紹介">
   <div class="copy">
     <p class="kicker rise">愛知県・名古屋のスポーツ家庭教師|マンツーマンの出張レッスン</p>
-    <h1 class="hd rise d1"><span>運動の「できた!」が、</span><br><span>子どもの自信になる。</span></h1>
+    <h1 class="hd"><span>運動の「できた!」が、</span><br><span>子どもの自信になる。</span></h1>
     <p class="lead rise d2">お子さま一人ひとりに専属のコーチがつく、体育・運動の個別指導です。かけっこ、鉄棒、なわとび、ボール運動。苦手を「得意」に変えるお手伝いをします。</p>
     <div class="acts rise d3">
       <a class="btn" href="https://lin.ee/Ya0QsA4" target="_blank" rel="noopener">体験レッスンを申し込む <span class="arw" aria-hidden="true">→</span></a>
@@ -406,7 +431,7 @@ a.item:hover .go span{transform:translateX(5px)}
   <img class="bgimg" data-px src="img/band.jpg" alt="" width="1920" height="1280" loading="lazy">
   <div class="in">
     <p class="t rv">GRATIAの想い</p>
-    <h2 class="hd rv" id="h-msg" style="--d:.1s">その悩み、<br>運動指導の専門コーチにお任せください。</h2>
+    <h2 class="hd rv" id="h-msg" style="--d:.1s">その悩み、<br><span class="mk">運動指導の専門コーチ</span>にお任せください。</h2>
   </div>
 </section>
 
@@ -443,11 +468,11 @@ a.item:hover .go span{transform:translateX(5px)}
       <h2 class="hd h2" id="h-scene">公園でも、室内でも</h2>
     </div>
     <div class="cols2">
-      <figure class="rv">
+      <figure class="rv wp">
         <div class="zoom"><img src="img/outdoor.jpg" alt="公園でディスクを投げる練習をするお子さま" width="1088" height="724" loading="lazy"></div>
         <figcaption><h3>屋外レッスン</h3><p>ミニハードルやボール、ディスクを使って、走る・投げるの基本を身につけます。</p></figcaption>
       </figure>
-      <figure class="rv" style="--d:.12s">
+      <figure class="rv wp" style="--d:.12s">
         <div class="zoom"><img src="img/indoor.jpg" alt="室内でバランスディスクに乗って遊ぶコーチとお子さまたち" width="1088" height="815" loading="lazy"></div>
         <figcaption><h3>室内レッスン</h3><p>バランスディスクなどの道具で、体幹とバランス感覚を遊びながら育てます。</p></figcaption>
       </figure>
@@ -464,33 +489,33 @@ a.item:hover .go span{transform:translateX(5px)}
         <p>複数の種目の組み合わせや、きょうだい同時のレッスンもご相談ください。</p>
       </div>
       <div class="grid2">
-        <a class="item rv" href="../kakekko.html">
+        <a class="item rv wp" href="../kakekko.html">
           <div class="zoom"><img src="img/c_run.jpg" alt="陸上トラックのレーン" width="640" height="400" loading="lazy"></div>
           <h3>かけっこ・走り方</h3>
           <p>フォームの改善とスタート練習で、運動会に向けて走りを整えます。</p>
           <span class="go">詳しく見る <span aria-hidden="true">→</span></span>
         </a>
-        <div class="item rv" style="--d:.1s">
+        <div class="item rv wp" style="--d:.1s">
           <div class="zoom"><img src="img/c_bar.jpg" alt="公園の鉄棒" width="640" height="400" loading="lazy"></div>
           <h3>鉄棒・マット運動</h3>
           <p>逆上がり・前転・側転など、学校体育のつまずきを段階的に練習。</p>
         </div>
-        <div class="item rv">
+        <div class="item rv wp">
           <div class="zoom"><img src="img/c_rope.jpg" alt="なわとびのロープ" width="640" height="400" loading="lazy"></div>
           <h3>なわとび</h3>
           <p>前とび・あやとび・二重とびまで、レベルに合わせて一歩ずつ。</p>
         </div>
-        <div class="item rv" style="--d:.1s">
+        <div class="item rv wp" style="--d:.1s">
           <div class="zoom"><img src="img/c_ball.jpg" alt="芝生の上のサッカーボール" width="640" height="400" loading="lazy"></div>
           <h3>ボール運動</h3>
           <p>投げる・捕る・蹴るの基本から、ドッジボールやサッカーまで。</p>
         </div>
-        <div class="item rv">
+        <div class="item rv wp">
           <div class="zoom"><img src="img/c_swim.jpg" alt="プールのコースロープ" width="640" height="400" loading="lazy"></div>
           <h3>水泳</h3>
           <p>水慣れからクロール・平泳ぎまで。</p>
         </div>
-        <div class="item rv" style="--d:.1s">
+        <div class="item rv wp" style="--d:.1s">
           <div class="zoom"><img src="img/c_body.jpg" alt="運動用のコーンが並ぶグラウンド" width="640" height="400" loading="lazy"></div>
           <h3>総合体力づくり</h3>
           <p>種目をしぼらず、体の動かし方の基礎とバランス感覚を育てます。</p>
