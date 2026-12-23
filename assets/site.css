@@ -484,6 +484,9 @@ main{overflow-x:clip}
 .marq{overflow:hidden;padding:8px 0 0;background:#fff;user-select:none}
 .marq div{white-space:nowrap;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:clamp(64px,calc(10vw / var(--z,1)),150px);line-height:1.15;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px #D9D3CC;will-change:transform}
 .marq div b{color:var(--main);-webkit-text-stroke:0;font-weight:700}
+.marq div{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marq div span{white-space:pre;flex:none}
+@keyframes marq{to{transform:translate3d(-50%,0,0)}}
 .zoom{transition:transform .6s var(--ease);transform-style:preserve-3d}
 .zoom::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.34),transparent 58%);opacity:0;transition:opacity .4s;pointer-events:none}
 .parks{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:56px}
@@ -505,7 +508,7 @@ main{overflow-x:clip}
   .hero .copy .rise{transform:translateY(18px)}
   .parks{grid-template-columns:1fr;margin-top:36px}
   .parks>div{padding-bottom:24px}
-  .marq div{font-size:56px}
+  .marq div{font-size:56px;animation-duration:24s}
 }
 @media (prefers-reduced-motion:reduce){
   .hero .photo{clip-path:none;opacity:1;transform:none}
