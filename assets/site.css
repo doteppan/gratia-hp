@@ -220,6 +220,12 @@ a.item:hover h3 i{background:var(--btn);border-color:var(--btn);color:#fff;trans
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .chips li{border:1px solid var(--line);border-radius:999px;padding:6px 18px;font-size:14px;background:#fff}
 .chips li.o{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700}
+.chips.rlinks li{padding:0;transition:border-color .25s,background .25s}
+.chips.rlinks a{display:block;padding:10px 22px;font-weight:700}
+.chips.rlinks li:hover{border-color:var(--btn);background:var(--warm,#FFF1E6)}
+.areas h3 a{border-bottom:1px solid var(--line)}
+.areas h3 a:hover{color:var(--btn);border-color:var(--btn)}
+.parks.one{display:block;margin-top:0}
 
 /* よくある質問 */
 .faq .in{padding:136px 0}
